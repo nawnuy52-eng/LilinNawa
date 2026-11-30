@@ -1,0 +1,19 @@
+DirectoryIndex index.php
+Options -Indexes
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Block direct web access to internal folders & sensitive files
+    RewriteRule ^(config|includes|migrations|src|views|data)/ - [F,L]
+</IfModule>
+
+<FilesMatch "\.(sql|env|example|md|json|lock|ts|ejs|bat|sh|log)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
